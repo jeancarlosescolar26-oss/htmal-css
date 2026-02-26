@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Diseño del Formulario */
+        form {
+            background: #ffffff;
+            padding: 2rem;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2563eb;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .label-inline {
+            display: inline;
+            font-weight: normal;
+            margin-right: 10px;
+        }
+
+        /* Controles de entrada */
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Botón con Efecto Hover */
+        button {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        /* Ajuste para inputs de tipo radio y checkbox */
+        .inline-group input {
+            width: auto;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <form action="#" method="POST">
+        <h2>Registro</h2>
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="50" placeholder="Tu nombre completo">
+
+        <label for="email">Correo Electrónico:</label>
+        <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+
+        <label for="pass">Contraseña:</label>
+        <input type="password" id="pass" name="pass" required minlength="8" placeholder="Mínimo 8 caracteres">
+
+        <label for="tel">Teléfono:</label>
+        <input type="tel" id="tel" name="tel" pattern="[0-9]{10}" title="Deben ser 10 números" placeholder="3001234567">
+
+        <label>Género:</label>
+        <div class="inline-group">
+            <input type="radio" id="masc" name="genero" value="m" required>
+            <label class="label-inline" for="masc">Masculino</label>
+            <input type="radio" id="fem" name="genero" value="f">
+            <label class="label-inline" for="fem">Femenino</label>
+        </div>
+
+        <label>Intereses:</label>
+        <div class="inline-group">
+            <input type="checkbox" id="int1" name="interes" value="web">
+            <label class="label-inline" for="int1">Desarrollo Web</label>
+            <input type="checkbox" id="int2" name="interes" value="diseno">
+            <label class="label-inline" for="int2">Diseño</label>
+        </div>
+
+        <label for="ciudad">Ciudad:</label>
+        <select id="ciudad" name="ciudad" required>
+            <option value="">Selecciona una opción</option>
+            <option value="bq">Barranquilla</option>
+            <option value="bog">Bogotá</option>
+            <option value="med">Medellín</option>
+        </select>
+
+        <label for="fecha">Fecha de Nacimiento:</label>
+        <input type="date" id="fecha" name="fecha" required>
+
+        <label for="archivo">Foto de perfil:</label>
+        <input type="file" id="archivo" name="archivo" accept="image/*">
+
+        <label for="comen">Comentarios:</label>
+        <textarea id="comen" name="comen" maxlength="200" placeholder="Cuéntanos algo..."></textarea>
+
+        <button type="submit">Enviar Registro</button>
+    </form>
+</body>
+</html>
